@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policyName": "Deploy-Vnet-Flow-Logs",
+    "displayName": "Configure virtual network to enable Flow Log and send to storage account and toggle on/off traffic analytics"
+  },
+  "assignment": {
+    "name": "Deploy-Vnet-Flow-Logs",
+    "displayName": "Deploy virtual network Flow Logs to associated Virtual Networks",
+    "description": "Configures flow log for specific virtual networks. It will allow to log information about IP traffic flowing through a virtual network. Flow log helps to identify unknown or undesired traffic, verify network isolation and compliance with enterprise access rules, analyze network flows from compromised IPs and network interfaces."
+  },
+  "metadata": {
+    "assignedBy": "GitHub",
+    "_deployed_by_insight": true
+  },
+  "parameters": {
+    "TrafficAnalyticsEnabled": false,
+    "workspaceRegion": "australiaeast",
+    "storageId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/REPLACE_WITH_RESOURCE_GROUP/providers/Microsoft.Storage/storageAccounts/REPLACE_WITH_STORAGE_ACCOUNT",
+    "retentionDays": "30",
+    "networkWatcherName": "NetworkWatcher_australiaeast",
+    "timeInterval": "60",
+    "effect": "DeployIfNotExists",
+    "networkWatcherRG": "NetworkWatcherRG",
+    "vnetRegion": "australiaeast",
+    "logAnalytics": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/REPLACE_WITH_RESOURCE_GROUP/providers/Microsoft.OperationalInsights/workspaces/REPLACE_WITH_WORKSPACE"
+  },
+  "overrides": [],
+  "resourceSelectors": [],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}

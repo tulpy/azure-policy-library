@@ -1,0 +1,247 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-structure-schema.json",
+  "managementGroupNameMappings": {
+    "alz": {
+      "management_group_function": "Azure Landing Zones",
+      "value": "/providers/Microsoft.Management/managementGroups/alz"
+    },
+    "platform": {
+      "management_group_function": "Platform",
+      "value": "/providers/Microsoft.Management/managementGroups/platform"
+    },
+    "landingzones": {
+      "management_group_function": "Landing zones",
+      "value": "/providers/Microsoft.Management/managementGroups/landingzones"
+    },
+    "corp": {
+      "management_group_function": "Corp",
+      "value": "/providers/Microsoft.Management/managementGroups/corp"
+    },
+    "online": {
+      "management_group_function": "Online",
+      "value": "/providers/Microsoft.Management/managementGroups/online"
+    },
+    "local": {
+      "management_group_function": "Local",
+      "value": "/providers/Microsoft.Management/managementGroups/local"
+    },
+    "sandbox": {
+      "management_group_function": "Sandbox",
+      "value": "/providers/Microsoft.Management/managementGroups/sandbox"
+    },
+    "security": {
+      "management_group_function": "Security",
+      "value": "/providers/Microsoft.Management/managementGroups/security"
+    },
+    "management": {
+      "management_group_function": "Management",
+      "value": "/providers/Microsoft.Management/managementGroups/management"
+    },
+    "connectivity": {
+      "management_group_function": "Connectivity",
+      "value": "/providers/Microsoft.Management/managementGroups/connectivity"
+    },
+    "identity": {
+      "management_group_function": "Identity",
+      "value": "/providers/Microsoft.Management/managementGroups/identity"
+    },
+    "decommissioned": {
+      "management_group_function": "Decommissioned",
+      "value": "/providers/Microsoft.Management/managementGroups/decommissioned"
+    }
+  },
+  "enforcementMode": "Default",
+  "defaultParameterValues": {
+    "private_dns_zone_subscription_id": [
+      {
+        "parameters": {
+          "value": null,
+          "parameter_name": "dnsZoneSubscriptionId"
+        },
+        "description": "The subscription id that hosts the private link DNS zones.",
+        "policy_assignment_name": "Deploy-Private-DNS-Zones"
+      }
+    ],
+    "private_dns_zone_resource_group_name": [
+      {
+        "parameters": {
+          "value": null,
+          "parameter_name": "dnsZoneResourceGroupName"
+        },
+        "description": "The resource group name that hosts the private link DNS zones.",
+        "policy_assignment_name": "Deploy-Private-DNS-Zones"
+      }
+    ],
+    "private_dns_zone_region": [
+      {
+        "parameters": {
+          "value": null,
+          "parameter_name": "dnsZoneRegion"
+        },
+        "description": "The region short name (e.g. `westus`) that should be used for the region specific private link DNS zones.",
+        "policy_assignment_name": "Deploy-Private-DNS-Zones"
+      }
+    ],
+    "ama_user_assigned_managed_identity_id": [
+      {
+        "parameters": {
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/placeholder/providers/Microsoft.ManagedIdentity/userAssignedIdentities/placeholder",
+          "parameter_name": "userAssignedIdentityResourceId"
+        },
+        "description": "The user assigned managed identity id that should be used for the AMA deployment.",
+        "policy_assignment_name": [
+          "Deploy-VM-ChangeTrack",
+          "Deploy-VMSS-ChangeTrack",
+          "Deploy-VM-Monitoring",
+          "Deploy-VMSS-Monitoring",
+          "Deploy-MDFC-DefSQL-AMA"
+        ]
+      }
+    ],
+    "ama_user_assigned_managed_identity_name": [
+      {
+        "parameters": {
+          "value": "REPLACE_WITH_MANAGED_IDENTITY_NAME",
+          "parameter_name": "resourceName"
+        },
+        "description": "The user assigned managed identity name that is used for the deny action policy to prevent the accidental deletion of the AMA identity.",
+        "policy_assignment_name": "DenyAction-DeleteUAMIAMA"
+      }
+    ],
+    "ama_vm_insights_data_collection_rule_id": [
+      {
+        "parameters": {
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/placeholder/providers/Microsoft.Insights/dataCollectionRules/placeholder",
+          "parameter_name": "dcrResourceId"
+        },
+        "description": "The data collection rule id that should be used for the VM Insights deployment.",
+        "policy_assignment_name": [
+          "Deploy-VM-Monitoring",
+          "Deploy-VMSS-Monitoring",
+          "Deploy-vmHybr-Monitoring"
+        ]
+      }
+    ],
+    "ama_mdfc_sql_data_collection_rule_id": [
+      {
+        "parameters": {
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/placeholder/providers/Microsoft.Insights/dataCollectionRules/placeholder",
+          "parameter_name": "dcrResourceId"
+        },
+        "description": "The data collection rule id that should be used for the SQL MDFC deployment.",
+        "policy_assignment_name": "Deploy-MDFC-DefSQL-AMA"
+      }
+    ],
+    "ama_change_tracking_data_collection_rule_id": [
+      {
+        "parameters": {
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/placeholder/providers/Microsoft.Insights/dataCollectionRules/placeholder",
+          "parameter_name": "dcrResourceId"
+        },
+        "description": "The data collection rule id that should be used for the change tracking deployment.",
+        "policy_assignment_name": [
+          "Deploy-VM-ChangeTrack",
+          "Deploy-vmArc-ChangeTrack",
+          "Deploy-VMSS-ChangeTrack"
+        ]
+      }
+    ],
+    "ddos_protection_plan_id": [
+      {
+        "parameters": {
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/placeholder/providers/Microsoft.Network/ddosProtectionPlans/placeholder",
+          "parameter_name": "ddosPlan"
+        },
+        "description": "The DDoS protection plan id that should be used for the DDoS protection plan deployment. If this is invalid or you do not use DDoS protection, make sure to change the enforcement mode of the Enable-DDoS-VNET policy to 'DoNotEnforce'.",
+        "policy_assignment_name": "Enable-DDoS-VNET"
+      }
+    ],
+    "log_analytics_workspace_id_0": [
+      {
+        "parameters": {
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/placeholder/providers/Microsoft.OperationalInsights/workspaces/placeholder-la",
+          "parameter_name": "logAnalytics"
+        },
+        "description": "The Log Analytics workspace id that should be used for centralized log collection.",
+        "policy_assignment_name": [
+          "Deploy-AzActivity-Log",
+          "Deploy-Diag-LogsCat",
+          "Deploy-MDFC-Config-H224"
+        ]
+      }
+    ],
+    "log_analytics_workspace_id_1": [
+      {
+        "parameters": {
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/placeholder/providers/Microsoft.OperationalInsights/workspaces/placeholder-la",
+          "parameter_name": "logAnalyticsWorkspaceId"
+        },
+        "description": "The Log Analytics workspace id that should be used for centralized log collection.",
+        "policy_assignment_name": "Deploy-AzSqlDb-Auditing"
+      }
+    ],
+    "log_analytics_workspace_id_2": [
+      {
+        "parameters": {
+          "value": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/placeholder/providers/Microsoft.OperationalInsights/workspaces/placeholder-la",
+          "parameter_name": "userWorkspaceResourceId"
+        },
+        "description": "The Log Analytics workspace id that should be used for centralized log collection.",
+        "policy_assignment_name": "Deploy-MDFC-DefSQL-AMA"
+      }
+    ],
+    "resource_group_location_0": [
+      {
+        "parameters": {
+          "value": "${default_location}",
+          "parameter_name": "ascExportResourceGroupLocation"
+        },
+        "description": "The default location for resource groups. This is used for policies that create resource groups without a specified location.",
+        "policy_assignment_name": "Deploy-MDFC-Config-H224"
+      }
+    ],
+    "resource_group_location_1": [
+      {
+        "parameters": {
+          "value": "${default_location}",
+          "parameter_name": "resourceGroupLocation"
+        },
+        "description": "The default location for resource groups. This is used for policies that create resource groups without a specified location.",
+        "policy_assignment_name": "Deploy-SvcHealth-BuiltIn"
+      }
+    ],
+    "resource_group_name_service_health_alerts": [
+      {
+        "parameters": {
+          "value": "rg-serviceHealthAlert",
+          "parameter_name": "resourceGroupName"
+        },
+        "description": "The default resource group name for service health alerts. This is used for the Deploy-SvcHealth-BuiltIn policy assignment to create the necessary resources for service health alerting.",
+        "policy_assignment_name": "Deploy-SvcHealth-BuiltIn"
+      }
+    ],
+    "resource_group_name_mdfc": [
+      {
+        "parameters": {
+          "value": "rg-mdfc-export-prod",
+          "parameter_name": "ascExportResourceGroupName"
+        },
+        "description": "The default resource group name for microsoft defender for cloud export. This is used for the Deploy-MDFC-Config-H224 policy assignment to create the necessary resources.",
+        "policy_assignment_name": "Deploy-MDFC-Config-H224"
+      }
+    ],
+    "email_security_contact": [
+      {
+        "parameters": {
+          "value": "security_contact@replace_me",
+          "parameter_name": "emailSecurityContact"
+        },
+        "description": "The default email address for the security contact. This is used for the Deploy-MDFC-Config-H224 policy assignment to set up the security contact in Microsoft Defender for Cloud.",
+        "policy_assignment_name": "Deploy-MDFC-Config-H224"
+      }
+    ]
+  },
+  "enforceGuardrails": {
+    "deployments": []
+  }
+}

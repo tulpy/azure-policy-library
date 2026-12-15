@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policySetName": "Enforce-Guardrails-Network",
+    "displayName": "Enforce recommended guardrails for Network and Networking Services"
+  },
+  "assignment": {
+    "name": "Enforce-GR-Network",
+    "displayName": "Enforce recommended guardrails for Network and Networking Services",
+    "description": "This initiative assignment enables recommended ALZ guardrails for Network and Networking Services."
+  },
+  "metadata": {
+    "assignedBy": "GitHub"
+  },
+  "parameters": {
+    "subnetServiceEndpoint": "Disabled"
+  },
+  "overrides": [
+    {
+      "value": "Disabled",
+      "kind": "policyEffect",
+      "selectors": [
+        {
+          "kind": "policyDefinitionReferenceId",
+          "in": [
+            "modify-vnet-ddos",
+            "deny-fw-tls-allapp"
+          ]
+        }
+      ]
+    }
+  ],
+  "resourceSelectors": [],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz-landingzones",
+      "/providers/Microsoft.Management/managementGroups/mg-alz-platform"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}

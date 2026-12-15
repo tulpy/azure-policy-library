@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policyName": "Deploy-AzFw-Diag-Res",
+    "displayName": "Enable logging by category group for Firewall (microsoft.network/azurefirewalls) to Log Analytics resource specific"
+  },
+  "assignment": {
+    "name": "Deploy-AzFw-Diag-Res",
+    "displayName": "Enable allLogs category group resource logging (resource specific) for Azure Firewall to Log Analytics",
+    "description": "Resource logs should be enabled to track activities and events that take place on Azure Firewall to resource specific tables in Logs Analytics to give you visibility and insights into any changes that occur."
+  },
+  "metadata": {
+    "assignedBy": "GitHub",
+    "_deployed_by_insight": false
+  },
+  "parameters": {
+    "logAnalytics": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/REPLACE_WITH_RESOURCE_GROUP/providers/Microsoft.OperationalInsights/workspaces/REPLACE_WITH_WORKSPACE"
+  },
+  "overrides": [],
+  "resourceSelectors": [
+    {
+      "selectors": [
+        {
+          "kind": "resourceType",
+          "in": [
+            "Microsoft.Network/azureFirewalls"
+          ]
+        }
+      ],
+      "name": "resourceTypeSelector"
+    }
+  ],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-definition-schema.json",
+  "name": "Append-NSG-Rule",
+  "properties": {
+    "displayName": "Append NSG Rule",
+    "description": "This Policy will append an NSG rule to newly deployed NSGs.",
+    "mode": "All",
+    "metadata": {
+      "category": "Network",
+      "version": "1.0.0",
+      "source": "https://github.com/Insight-Services-APAC/azure-policy-library/",
+      "_deployed_by_insight": true
+    },
+    "parameters": {
+      "name": {
+        "metadata": {
+          "description": "This is the name of the security rule itself.",
+          "displayName": "Rule Name"
+        },
+        "type": "String"
+      },
+      "destinationAddressPrefix": {
+        "metadata": {
+          "description": "The destination address prefix. CIDR or destination IP range. Asterisk '*' can also be used to match all source IPs. Default tags such as 'VirtualNetwork', 'AzureLoadBalancer' and 'Internet' can also be used.",
+          "displayName": "destinationAddressPrefix"
+        },
+        "type": "Array"
+      },
+      "destinationPortRange": {
+        "metadata": {
+          "description": "The destination port or range. Integer or range between 0 and 65535. Asterisk '*' can also be used to match all ports.",
+          "displayName": "destinationPortRange"
+        },
+        "type": "Array"
+      },
+      "sourceAddressPrefix": {
+        "metadata": {
+          "description": "The CIDR or source IP range. Asterisk '*' can also be used to match all source IPs. Default tags such as 'VirtualNetwork', 'AzureLoadBalancer' and 'Internet' can also be used. If this is an ingress rule, specifies where network traffic originates from.",
+          "displayName": "sourceAddressPrefix"
+        },
+        "type": "Array"
+      },
+      "direction": {
+        "metadata": {
+          "description": "The direction of the rule. The direction specifies if rule will be evaluated on incoming or outgoing traffic. - Inbound or Outbound",
+          "displayName": "direction"
+        },
+        "type": "String"
+      },
+      "protocol": {
+        "metadata": {
+          "description": "Network protocol this rule applies to. - Tcp, Udp, Icmp, Esp, *, Ah",
+          "displayName": "protocol"
+        },
+        "type": "String"
+      },
+      "priority": {
+        "metadata": {
+          "description": "The priority of the rule. The value can be between 100 and 4096. The priority number must be unique for each rule in the collection. The lower the priority number, the higher the priority of the rule.",
+          "displayName": "priority"
+        },
+        "type": "String"
+      },
+      "sourcePortRange": {
+        "metadata": {
+          "description": "The source port or range. Integer or range between 0 and 65535. Asterisk '*' can also be used to match all ports.",
+          "displayName": "sourcePortRange"
+        },
+        "type": "Array"
+      },
+      "access": {
+        "metadata": {
+          "description": "The network traffic is allowed or denied. - Allow or Deny",
+          "displayName": "access"
+        },
+        "type": "String"
+      },
+      "effect": {
+        "allowedValues": ["audit", "append", "disabled"],
+        "defaultValue": "audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable policy enforcement."
+        },
+        "type": "string"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/networkSecurityGroups"
+          },
+          {
+            "equals": 0,
+            "count": {
+              "field": "Microsoft.Network/networkSecurityGroups/securityRules[*]",
+              "where": {
+                "allOf": [
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].name",
+                    "equals": "[parameters('name')]"
+                  },
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].protocol",
+                    "equals": "[parameters('protocol')]"
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "equals": true,
+                        "value": "[equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourcePortRange'), parameters('sourcePortRange'))]"
+                      },
+                      {
+                        "equals": true,
+                        "value": "[equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourcePortRanges'), parameters('sourcePortRange'))]"
+                      }
+                    ]
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "equals": true,
+                        "value": "[equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), parameters('destinationPortRange'))]"
+                      },
+                      {
+                        "equals": true,
+                        "value": "[equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges'), parameters('destinationPortRange'))]"
+                      }
+                    ]
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "equals": true,
+                        "value": "[equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), parameters('sourceAddressPrefix'))]"
+                      },
+                      {
+                        "equals": true,
+                        "value": "[equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes'), parameters('sourceAddressPrefix'))]"
+                      }
+                    ]
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "equals": true,
+                        "value": "[equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationAddressPrefix'), parameters('destinationAddressPrefix'))]"
+                      },
+                      {
+                        "equals": true,
+                        "value": "[equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationAddressPrefixes'), parameters('destinationAddressPrefix'))]"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].access",
+                    "equals": "[parameters('access')]"
+                  },
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].priority",
+                    "equals": "[parameters('priority')]"
+                  },
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].direction",
+                    "equals": "[parameters('direction')]"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]",
+        "details": [
+          {
+            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*]",
+            "value": {
+              "properties": {
+                "destinationAddressPrefix": "[if(equals(length(parameters('destinationAddressPrefix')), 1), parameters('destinationAddressPrefix')[0], json('null'))]",
+                "destinationPortRange": "[if(equals(length(parameters('destinationPortRange')), 1), parameters('destinationPortRange')[0], json('null'))]",
+                "sourceAddressPrefix": "[if(equals(length(parameters('sourceAddressPrefix')), 1), parameters('sourceAddressPrefix')[0], json('null'))]",
+                "direction": "[parameters('direction')]",
+                "protocol": "[parameters('protocol')]",
+                "priority": "[parameters('priority')]",
+                "sourcePortRange": "[if(equals(length(parameters('sourcePortRange')), 1), parameters('sourcePortRange')[0], json('null'))]",
+                "access": "[parameters('access')]",
+                "sourceAddressPrefixes": "[if(greater(length(parameters('sourceAddressPrefix')), 1), parameters('sourceAddressPrefix'), json('null'))]",
+                "destinationAddressPrefixes": "[if(greater(length(parameters('destinationAddressPrefix')), 1), parameters('destinationAddressPrefix'), json('null'))]",
+                "destinationPortRanges": "[if(greater(length(parameters('destinationPortRange')), 1), parameters('destinationPortRange'), json('null'))]",
+                "sourcePortRanges": "[if(greater(length(parameters('sourcePortRange')), 1), parameters('sourcePortRange'), json('null'))]"
+              },
+              "name": "[parameters('name')]"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

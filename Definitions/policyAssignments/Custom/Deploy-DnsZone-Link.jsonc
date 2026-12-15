@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policyName": "Deploy-DNSZone-Link",
+    "displayName": "Deploy Private DNS Zone Virtual Network Link"
+  },
+  "assignment": {
+    "name": "Deploy-DNSZone-Link-1",
+    "displayName": "Deploy Private DNS Zone Virtual Network Link to a Virtual Network #1",
+    "description": "This policy deploys the Private DNS Zone Virtual Network Link to a Virtual Network if it doesn't exist."
+  },
+  "metadata": {
+    "assignedBy": "GitHub",
+    "_deployed_by_insight": true
+  },
+  "parameters": {
+    "virtualNetworkResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/REPLACE_WITH_RESOURCE_GROUP/providers/Microsoft.Network/virtualNetworks/REPLACE_WITH_VIRTUAL_NETWORK"
+  },
+  "overrides": [],
+  "resourceSelectors": [],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}

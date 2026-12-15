@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-definition-schema.json",
+  "name": "Deploy-DNSZone-Link",
+  "properties": {
+    "displayName": "Deploy Private DNS Zone Virtual Network Link",
+    "description": "Create a Private DNS Zone Virtual Network Link to the DNS Server Virtual Network if it doesn't exist.",
+    "mode": "All",
+    "metadata": {
+      "category": "Network",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "registrationEnabled": {
+        "defaultValue": false,
+        "metadata": {
+          "description": "Enables automatic DNS registration in the zone for the linked vNet.",
+          "displayName": "Enable Registration"
+        },
+        "type": "Boolean"
+      },
+      "virtualNetworkResourceId": {
+        "defaultValue": "",
+        "metadata": {
+          "description": "Resource ID of a vNet to link. The format must be: '/subscriptions/{subscription id}/resourceGroups/{resourceGroup name}/providers/Microsoft.Network/virtualNetworks/{virtual network name}'",
+          "displayName": "Vnet Resource ID"
+        },
+        "type": "string"
+      },
+      "effect": {
+        "allowedValues": ["DeployIfNotExists", "AuditIfNotExists", "Disabled"],
+        "defaultValue": "AuditIfNotExists",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable policy deployment."
+        },
+        "type": "string"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "field": "type",
+        "equals": "Microsoft.Network/privateDnsZones"
+      },
+      "then": {
+        "effect": "[parameters('effect')]",
+        "details": {
+          "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+          "existenceCondition": {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+              },
+              {
+                "field": "Microsoft.Network/privateDnsZones/virtualNetworkLinks/virtualNetwork.id",
+                "equals": "[parameters('virtualNetworkResourceId')]"
+              }
+            ]
+          },
+          "roleDefinitionIds": [
+            "/providers/microsoft.authorization/roleDefinitions/b12aa53e-6015-4669-85d0-8515ebb3ae7f"
+          ],
+          "deployment": {
+            "properties": {
+              "parameters": {
+                "registrationEnabled": {
+                  "value": "[parameters('registrationEnabled')]"
+                },
+                "virtualNetworkResourceId": {
+                  "value": "[parameters('virtualNetworkResourceId')]"
+                },
+                "privateDnsZoneName": {
+                  "value": "[field('name')]"
+                }
+              },
+              "mode": "incremental",
+              "template": {
+                "parameters": {
+                  "registrationEnabled": {
+                    "type": "bool"
+                  },
+                  "virtualNetworkResourceId": {
+                    "type": "string"
+                  },
+                  "privateDnsZoneName": {
+                    "type": "String"
+                  }
+                },
+                "contentVersion": "1.0.0.0",
+                "resources": [
+                  {
+                    "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+                    "properties": {
+                      "registrationEnabled": "[parameters('registrationEnabled')]",
+                      "virtualNetwork": {
+                        "id": "[parameters('virtualNetworkResourceId')]"
+                      }
+                    },
+                    "location": "global",
+                    "apiVersion": "2018-09-01",
+                    "name": "[concat(parameters('privateDnsZoneName'), '/', concat(parameters('privateDnsZoneName'), '-', last(split(parameters('virtualNetworkResourceId'),'/'))))]"
+                  }
+                ],
+                "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

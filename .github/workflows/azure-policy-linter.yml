@@ -1,0 +1,63 @@
+name: Azure Policy Linter Workflow
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+      - ready_for_review
+  workflow_dispatch:
+    inputs:
+      lintFailOn:
+        description: Fail lint on findings at this severity or higher
+        type: choice
+        default: Error
+        options:
+          - Error
+          - Warning
+          - Informational
+          - None
+      lintExcludeRules:
+        description: Linter rules reported but never blocking (comma-separated identifiers)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  commit:
+    if: ${{ github.event_name == 'pull_request' }}
+    uses: ./.github/workflows/commit.yml
+
+  lint:
+    uses: ./.github/workflows/lint.yml
+    with:
+      lintFailOn: ${{ inputs.lintFailOn || 'Error' }}
+      lintExcludeRules: ${{ inputs.lintExcludeRules || '' }}
+
+  release:
+    needs: lint
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    secrets:
+      RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+
+  publish:
+    needs: release
+    if: ${{ needs.release.outputs.version != '' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/publish.yml
+    with:
+      version: ${{ needs.release.outputs.version }}
+      tag: ${{ needs.release.outputs.tag }}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policyName": "Deploy-MDFC-API",
+    "displayName": "Deploy Microsoft Defender for Cloud API configuration"
+  },
+  "assignment": {
+    "name": "Deploy-MDFC-API",
+    "displayName": "Deploy Microsoft Defender for Cloud API configuration",
+    "description": "Deploy Microsoft Defender for Cloud API configuration"
+  },
+  "metadata": {
+    "assignedBy": "GitHub"
+  },
+  "parameters": {
+    "apiTier": "Standard",
+    "subPlan": "P1"
+  },
+  "overrides": [],
+  "resourceSelectors": [],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policySetName": "Enforce-Guardrails-ServiceBus",
+    "displayName": "Enforce recommended guardrails for Azure Service Bus"
+  },
+  "assignment": {
+    "name": "Enforce-GR-ServiceBus",
+    "displayName": "Enforce recommended guardrails for Azure Service Bus",
+    "description": "This initiative assignment enables recommended ALZ guardrails for Azure Service Bus."
+  },
+  "metadata": {
+    "assignedBy": "GitHub"
+  },
+  "parameters": {},
+  "overrides": [],
+  "resourceSelectors": [],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz-landingzones"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}

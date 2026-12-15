@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-definition-schema.json",
+  "name": "Enforce-SRE-Agent-Model",
+  "properties": {
+    "displayName": "SRE Agent should use only approved AI model providers",
+    "description": "Audits or denies Microsoft.App/agents resources without an explicitly configured approved default AI model provider. Assign Audit first to inventory existing agents before enforcing Deny.",
+    "mode": "All",
+    "metadata": {
+      "category": "Governance",
+      "version": "1.0.0",
+      "source": "https://github.com/Insight-Services-APAC/azure-policy-library/",
+      "_deployed_by_insight": true
+    },
+    "parameters": {
+      "allowedModelProviders": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Allowed AI model providers",
+          "description": "The SRE Agent default model providers that are permitted. The control plane currently represents Azure AI Foundry as MicrosoftFoundry."
+        },
+        "defaultValue": ["MicrosoftFoundry"]
+      },
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit, Deny, or disable the policy."
+        },
+        "allowedValues": ["Audit", "Deny", "Disabled"],
+        "defaultValue": "Audit"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.App/agents"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "Microsoft.App/agents/defaultModel.provider",
+                "exists": "false"
+              },
+              {
+                "field": "Microsoft.App/agents/defaultModel.provider",
+                "notIn": "[parameters('allowedModelProviders')]"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

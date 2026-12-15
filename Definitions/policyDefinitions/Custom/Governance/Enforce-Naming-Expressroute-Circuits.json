@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-definition-schema.json",
+  "name": "Enforce-Naming-ExpressRoute-Circuits",
+  "properties": {
+    "displayName": "Enforce Naming for ExpressRoute Circuits",
+    "description": "This policy enforces naming for ExpressRoute Circuits",
+    "mode": "All",
+    "metadata": {
+      "category": "Governance",
+      "version": "1.0.0",
+      "source": "https://github.com/Insight-Services-APAC/azure-policy-library/",
+      "_deployed_by_insight": true
+    },
+    "parameters": {
+      "namingPrefix": {
+        "metadata": {
+          "description": "The naming prefix for Azure Resources.",
+          "displayName": "Naming Prefix"
+        },
+        "type": "string"
+      },
+      "effect": {
+        "allowedValues": ["audit", "Deny", "disabled"],
+        "defaultValue": "audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable policy enforcement."
+        },
+        "type": "string"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/expressRouteCircuits"
+          },
+          {
+            "field": "name",
+            "notLike": "[parameters('namingPrefix')]"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

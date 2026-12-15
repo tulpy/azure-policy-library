@@ -1,0 +1,77 @@
+name: Lint Policy Definitions
+
+on:
+    workflow_call:
+        inputs:
+            lintFailOn:
+                description: Fail lint on findings at this severity or higher
+                type: string
+                default: Error
+            lintExcludeRules:
+                description: Linter rules reported but never blocking (comma-separated identifiers)
+                type: string
+                default: ""
+
+permissions:
+    contents: read
+
+env:
+    PAC_DEFINITIONS_FOLDER: ${{ github.workspace }}/Definitions
+    PAC_OUTPUT_FOLDER: ${{ github.workspace }}/Output
+    POLICY_LINTER_VERSION: "0.11.1"
+
+jobs:
+    lint:
+        name: Lint Policy Definitions
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                shell: pwsh
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - name: Use .NET SDK 10.0
+              uses: actions/setup-dotnet@v6
+              with:
+                  dotnet-version: 10.0.x
+
+            - name: Run Azure Policy Linter
+              env:
+                  LINT_FAIL_ON: ${{ inputs.lintFailOn || 'Error' }}
+                  LINT_EXCLUDE_RULES: ${{ inputs.lintExcludeRules || '' }}
+              run: |
+                  $arguments = @{
+                      Path        = Join-Path $env:PAC_DEFINITIONS_FOLDER 'policyDefinitions'
+                      FailOn      = $env:LINT_FAIL_ON
+                      OutputPath  = Join-Path $env:PAC_OUTPUT_FOLDER 'lint/policy-lint-results.json'
+                      ToolVersion = $env:POLICY_LINTER_VERSION
+                  }
+                  if ($env:LINT_EXCLUDE_RULES) {
+                      $arguments.ExcludeRule = $env:LINT_EXCLUDE_RULES -split ',' |
+                          ForEach-Object { $_.Trim() } | Where-Object { $_ }
+                  }
+                  ./Scripts/Invoke-PolicyLinter.ps1 @arguments
+                  exit $LASTEXITCODE
+
+            - name: Publish lint summary
+              if: ${{ !cancelled() }}
+              run: |
+                  $summaryPath = Join-Path $env:PAC_OUTPUT_FOLDER 'lint/policy-lint-summary.md'
+                  if (Test-Path $summaryPath) {
+                      Get-Content -Path $summaryPath -Raw |
+                          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8
+                  }
+                  else {
+                      Write-Warning 'No lint summary was generated. Check the preceding steps for errors.'
+                  }
+
+            - name: Upload lint results
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: policy-lint-results
+                  path: ${{ env.PAC_OUTPUT_FOLDER }}/lint
+                  if-no-files-found: warn

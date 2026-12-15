@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-definition-schema.json",
+  "name": "Append-CreatedDate-Tag",
+  "properties": {
+    "displayName": "Append CreatedDate Tag to all Azure Resources",
+    "description": "Creates a CreatedDate tag for each Azure Resource",
+    "mode": "Indexed",
+    "metadata": {
+      "category": "Governance",
+      "version": "1.0.0",
+      "source": "https://github.com/Insight-Services-APAC/azure-policy-library/",
+      "_deployed_by_insight": true
+    },
+    "parameters": {
+      "effect": {
+        "allowedValues": ["audit", "append", "disabled"],
+        "defaultValue": "audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable policy enforcement."
+        },
+        "type": "string"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "field": "tags['CreatedDate']",
+        "exists": "false"
+      },
+      "then": {
+        "effect": "[parameters('effect')]",
+        "details": [
+          {
+            "field": "tags['CreatedDate']",
+            "value": "[utcNow()]"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+name: Publish Policy Package
+
+on:
+    workflow_call:
+        inputs:
+            version:
+                description: Version of the release artifact to publish
+                type: string
+                required: true
+            tag:
+                description: Tag of the release to publish
+                type: string
+                required: true
+permissions:
+    contents: write
+
+jobs:
+    publish:
+        name: Publish policy package
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - name: Download versioned release
+              uses: actions/download-artifact@v8
+              with:
+                  name: policy-release-${{ inputs.version }}
+                  path: release
+
+            - name: Publish GitHub Release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  RELEASE_VERSION: ${{ inputs.version }}
+                  RELEASE_TAG: ${{ inputs.tag }}
+              run: |
+                  archive="release/azure-policy-library-${RELEASE_VERSION}.tar.gz"
+                  if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+                    gh release upload "$RELEASE_TAG" "$archive" --clobber
+                    gh release edit "$RELEASE_TAG" --draft=false --notes-file release/RELEASE_NOTES.md
+                  else
+                    gh release create "$RELEASE_TAG" "$archive" --verify-tag \
+                      --title "$RELEASE_TAG" --notes-file release/RELEASE_NOTES.md
+                  fi
+                  printf '## Policy release %s\n\nPublished `%s` to GitHub Releases.\n' \
+                    "$RELEASE_TAG" "$archive" >> "$GITHUB_STEP_SUMMARY"

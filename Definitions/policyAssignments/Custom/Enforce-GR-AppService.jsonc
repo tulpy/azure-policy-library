@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policySetName": "Enforce-Guardrails-AppServices",
+    "displayName": "Enforce recommended guardrails for Azure App Services"
+  },
+  "assignment": {
+    "name": "Enforce-GR-AppServices",
+    "displayName": "Enforce recommended guardrails for Azure App Services",
+    "description": "This initiative assignment enables recommended ALZ guardrails for Azure App Services."
+  },
+  "metadata": {
+    "assignedBy": "GitHub"
+  },
+  "parameters": {},
+  "overrides": [],
+  "resourceSelectors": [],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz-landingzones"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}

@@ -1,0 +1,39 @@
+name: Check Commit Messages
+
+on:
+    workflow_call:
+
+permissions:
+    contents: read
+
+jobs:
+    commit-messages:
+        name: Check Commit Messages
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: Use Node.js 24
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 24.15.0
+                  cache: npm
+
+            - name: Install release tooling
+              run: npm ci --no-audit --no-fund
+
+            - name: Test release tooling
+              run: npm test
+
+            - name: Check pull request commits
+              run: npx --no-install commitlint --from HEAD^1 --to HEAD^2 --verbose
+
+            - name: Check pull request title for squash merges
+              env:
+                  PR_TITLE: ${{ github.event.pull_request.title }}
+                  COMMITLINT_PR_TITLE: "true"
+              run: printf '%s\n' "$PR_TITLE" | npx --no-install commitlint --verbose

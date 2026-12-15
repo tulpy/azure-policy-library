@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policySetName": "DenyAction-DeleteProtection",
+    "displayName": "DenyAction Delete - Activity Log Settings and Diagnostic Settings",
+    "nonComplianceMessages": [
+      {
+        "policyDefinitionReferenceId": "DenyActionDelete-ActivityLogSettings",
+        "message": "This policy denies the deletion of Activity Logs."
+      },
+      {
+        "policyDefinitionReferenceId": "DenyActionDelete-DiagnosticSettings",
+        "message": "This policy denies the deletion of Diagnostic Settings."
+      }
+    ]
+  },
+  "assignment": {
+    "name": "Deny-Logs-Delete",
+    "displayName": "Deny Deletion of Activity Logs and Diagnostic Settings",
+    "description": "Deny Activity Logs and Diagnostic Settings from Deletion."
+  },
+  "metadata": {
+    "assignedBy": "GitHub",
+    "_deployed_by_insight": true
+  },
+  "parameters": {},
+  "overrides": [],
+  "resourceSelectors": [],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}

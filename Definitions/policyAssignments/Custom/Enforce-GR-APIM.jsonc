@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-assignment-schema.json",
+  "nodeName": "/root",
+  "definitionEntry": {
+    "policySetName": "Enforce-Guardrails-APIM",
+    "displayName": "Enforce recommended guardrails for Azure API Management"
+  },
+  "assignment": {
+    "name": "Enforce-GR-APIM",
+    "displayName": "Enforce recommended guardrails for Azure API Management",
+    "description": "This initiative assignment enables recommended ALZ guardrails for Azure API Management."
+  },
+  "metadata": {
+    "assignedBy": "GitHub"
+  },
+  "parameters": {},
+  "overrides": [],
+  "resourceSelectors": [],
+  "scope": {
+    "tenant": [
+      "/providers/Microsoft.Management/managementGroups/mg-alz-landingzones"
+    ]
+  },
+  "definitionVersion": "1.*.*"
+}
