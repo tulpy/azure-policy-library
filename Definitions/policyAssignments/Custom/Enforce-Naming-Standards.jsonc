@@ -27,7 +27,7 @@
       },
       {
         "policyDefinitionReferenceId": "EnforceNamingLoadBalancers",
-        "message": "The naming convention for Load Balancers needs to start with \"elb-\" or \"ilb-\", please see the naming conventions in the wiki for more details."
+        "message": "The naming convention for Load Balancer needs to start with \"elb-\" or \"ilb-\", please see the naming conventions in the wiki for more details."
       },
       {
         "policyDefinitionReferenceId": "EnforceNamingLogAnalyticsWorkspaces",
