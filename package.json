@@ -1,0 +1,23 @@
+{
+  "name": "azure-policy-library",
+  "private": true,
+  "description": "Commit validation and release tooling for the EPAC policy library. Not published to npm.",
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "scripts": {
+    "commitlint": "commitlint",
+    "release": "semantic-release",
+    "test": "node --test Scripts/policy-release.test.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "@semantic-release/changelog": "7.0.0",
+    "@semantic-release/commit-analyzer": "13.0.1",
+    "@semantic-release/git": "11.0.1",
+    "@semantic-release/release-notes-generator": "14.1.1",
+    "conventional-changelog-conventionalcommits": "9.3.1",
+    "semantic-release": "25.0.9"
+  }
+}
