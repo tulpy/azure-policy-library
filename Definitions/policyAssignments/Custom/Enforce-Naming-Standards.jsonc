@@ -83,7 +83,7 @@
   "parameters": {
     "effect": "Deny",
     "SubscriptionNamingPrefix": "sub-*",
-    "StorageAccountNamingPrefix": "sta*",
+    "StorageAccountNamingPrefix": "st*",
     "VirtualNetworkGwyNamingPrefix": "vng-*",
     "RouteTableNamingPrefix": "udr-*",
     "InternalLoadBalancerNamingPrefix": "ilb-*",
