@@ -1,9 +1,9 @@
 # Azure Policy Library for EPAC
 
 This repository contains custom Azure Policy templates organized for use with
-Enterprise Policy as Code (EPAC). GitHub Actions and Azure Pipelines run the
-Azure Policy Linter against Azure Policy Definitions and Initiatives and includes automated
-documentation generation using Markdown.
+Enterprise Policy as Code (EPAC). GitHub Actions runs the Azure Policy Linter
+against policy definitions. Its release workflow also generates Markdown
+documentation for policy definitions and initiatives.
 
 The library of Azure Policy artefacts in this repository includes policy definitions, policy assignments, and policy set definitions (initiatives). The contents can be cherry-picked and used to complement the [Enterprise Policy as Code](https://github.com/Azure/enterprise-azure-policy-as-code) repository. This repository should not be cloned or deployed directly into a customer's environment.
 
@@ -69,27 +69,24 @@ The default reports are written to `Output/lint/policy-lint-results.json` and
 
 ## Continuous Integration
 
-Both workflows run on pushes to `main` and pull requests targeting `main`.
-GitHub Actions also supports manual runs. They lint only
+The GitHub Actions workflow runs on pushes to `main` and pull requests
+targeting `main`. It also supports manual runs. The linter checks only
 `Definitions/policyDefinitions/`; no Azure credentials are required.
 
 GitHub Actions uses .NET SDK 10 and fails on Error findings by default. Manual
 runs can set `lintFailOn` to `Error`, `Warning`, `Informational`, or `None`, and
 can provide comma-separated `lintExcludeRules`.
 
-Azure Pipelines also fails on Error findings by default. Its
-`lintFailOn` and `lintExcludeRules` parameters can be set when queuing a run.
-
-Both workflows pin the linter to version 0.11.1 so that a new linter release
+GitHub Actions pins the linter to version 0.11.1 so that a new linter release
 cannot change the gate unreviewed. To upgrade, change the version in
-`.github/workflows/lint.yml` and `.azdo/templates/lint.yml` together.
+`.github/workflows/lint.yml`.
 
-Both workflows publish the generated lint summary and results when available.
+GitHub Actions publishes the generated lint summary and results when available.
 Excluded findings remain in the reports but do not fail the severity gate.
 
 GitHub pull requests also run commitlint against the introduced commits and
 the pull request title. Conventional Commits determine the next release
-version after merging. Azure Pipelines remains a lint-only workflow.
+version after merging.
 
 ## Versioned GitHub Releases
 

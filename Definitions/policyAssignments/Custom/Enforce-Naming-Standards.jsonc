@@ -7,7 +7,7 @@
     "nonComplianceMessages": [
       {
         "policyDefinitionReferenceId": "EnforceNamingAppGwy",
-        "message": "The naming convention for Azure Application Gateways needs to start with \"agw-\", please see the naming conventions in the wiki for more details."
+        "message": "The naming convention for Azure Application Gateway needs to start with \"agw-\", please see the naming conventions in the wiki for more details."
       },
       {
         "policyDefinitionReferenceId": "EnforceNamingAutomation",
