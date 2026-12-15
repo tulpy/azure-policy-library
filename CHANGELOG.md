@@ -3,6 +3,12 @@ title: Changelog
 description: Release history for the Azure Policy library.
 ---
 
+## [1.0.1](https://github.com/tulpy/azure-policy-library/compare/v1.0.0...v1.0.1) (2026-12-15)
+
+### Bug Fixes
+
+* correct Storage Account naming prefix in Enforce-Naming-Standards policy ([401ae7e](https://github.com/tulpy/azure-policy-library/commit/401ae7edacb3961fce46b5eb0730928a09936cee))
+
 ## 1.0.0 (2026-12-15)
 
 ### Features
